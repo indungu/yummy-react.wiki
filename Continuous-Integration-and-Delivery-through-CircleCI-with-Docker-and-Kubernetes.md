@@ -33,9 +33,11 @@ Ensure you have logged in to your docker hub account though by running
 ***
 
 ### Okay, I get the custom image thing, but what's the deal with all the scripts in the .cirlceci folder?
-You're an observant one, aren't you? Okay will deal with each of them one by one and then crown it with the `config.yml` file. How's that? Cool, yea?
+You're an observant one, aren't you? Okay we'll deal with each of them one by one and then crown it with the `config.yml` file. How's that? Cool, yea?
 
 Awesome, so where do we start?
+
+***
 
 ### Hmmm, this base.sh script sounds like base upon all the rest are set, mind starting there?
 The pleasure is all mine, plus I wouldn't really find a better place to start. The purpose of this script is quite straight forward. `Lines [1-39]` are primarily boiler plate code for declaring the interpretor we would like (the `shebang` on `line 1`) and then colors we want to display various form of outputs (`lines 2-7`) followed appropriately named messaging functions.
@@ -99,3 +101,37 @@ The `main` function is what now calls all the above functions but notice how it 
 How is it going to looks like? Hmmm... Why don't I show you first.
 
 ![CI-CD-Pipeline](https://user-images.githubusercontent.com/30072633/44935943-69a7fe00-ad7b-11e8-9ea5-03c64f88e5b1.png)
+
+Beautiful isn't she? The `config.yml` file is the crown jewel of this container based CI/CD pipeline. It is written in Version 2.0 and implements a workflows model with repeated functions separated into referenced multiple times in the job definintions and then we have jobs which run multiple steps, achieving a particular goal in the CI/CD pipeline and then those jobs are finally linked into a workfow with some jobs depending on previous job success/fail.
+
+I'll just graze through the file really fast just highlighting the key aspects. Fast the tasks:
+1. The `defaults` task pulls the custom docker image from my public docker hub repo and sets the working directory as the `yummy-react` folder in the user `circleci`'s home directory.
+2. The `install_npm_packages` basically runs the `yarn install` command to install npm packages.
+3. The `attach_workspace` command makes the working directory of the image the workspace for all the other tasks or jobs.
+4. The `persist_to_workspace` ensures that all the new files/artifacts created during the running of the steps in the job. This mean when the job is done running, all the created files will persist as the workspace folder and as remain available to the subsequent jobs.
+
+The `jobs` are the life of this pipeline. Their functionalty can be outlined as follows:
+* The `checkout_code`: Runs the `default` task the follows through with the following steps
+  * `checkout`: This gets the current code changes from SCM (GitHub) repo on the commit that triggered the CI/CD pipeline.
+  * `attach_workspace` attaches to workspace folder
+  * `restore_cache` checks the cache for dependency changes if there are one it restores the cached dependecies and skips the `install_npm_packages` step.
+  * `install_npm_packages` install the apps dependecy packages
+  * `save_cache` saves the app's dependecies to the cache
+  * `persist_to_workspace` ensures the source code remains in the workspace for use by the next job
+
+* The `test` job basically runs the `defaults` task and then attaches the workspace, it then runs the installation of packages task. It finally runs the tests and creates a test coverage report that is dumped to the console.
+
+* The `check_vulnerabilities` job basically runs the integrity check for the application packages to ensure they meet the specifications specified in the `yarn.lock` file.
+
+* The `build` job sets up remote docker which is offered by CircleCI, attaches the workspace and installs the npm packages.
+
+> So far, that is the continuous intergration bit of the pipeline. No to the CD
+
+* The `deploy` job handles the continous delivery of the code that has passed CI to the kubenetes by attaching the workspace and finally _drum roll please_ running the `deploy.sh`'s `main` function which summons the _"Avengers"_ and our code is almost instantenoeusly live on out cluster and accessible by just typing http://app.yummy-react.indungu.ml into your browser of choice.
+
+***
+
+### Whoa!! Mind === Blown ! That's something... Just in conclusion mind walking me through how you the contaierisation process happend?
+I believe in some sense I have already when I as explaining the `deploy.sh` script. Not to play psychic but I had a feeling you'd want a more grounded point by point outline of how containers have been used to package and deploy this simple web app on Kubernetes Engine.
+
+Well, if you find yourself in such a position just head on over to the [YUMMYREACTGKE.md](https://)
