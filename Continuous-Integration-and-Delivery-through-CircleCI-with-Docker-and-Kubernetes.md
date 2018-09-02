@@ -1,5 +1,5 @@
 ## Deploying Yummy Recipes React App with Docker and Kubernetes through CircleCI
-The necessity of applications being able to run in an easily scalable and highly available fashion is without a doubt the one of the key performance indices that any app worth it's salt considers. In this regard, containerising applications and having them deployed on container orchestration engines like the Google Kubernetes Engine is growing exponentially: and for good reason. 💯 
+The necessity of applications being able to run in an easily scalable and highly available fashion is without a doubt one of the key performance indices that any app worth it's salt considers. In this regard, containerising applications and having them deployed on container orchestration engines like the Google Kubernetes Engine is growing exponentially: and with good reason. 💯 
 
 This Wiki forms part of a set of documentation for a demo on how one can deploy application through the containers to a Kubernetes cluster on GKE. 
 
@@ -50,13 +50,13 @@ I will explain the last function in passing though just to keep the mystery aliv
 
 Lines `[40-41]` create the variables `SERVICE_KEY_PATH` and `IMAGE_TAG`. The first is the path where the google service account file will be created and the latter is the last 6 characters of the commit ID to tag every image created during the deployment phase.
 
-The following lines first ensure the required variables are exist in the execution environment and sets the cluster namespace. These are required by the `setup_k8s.sh` script.
+The following lines first ensure the required variables exist in the execution environment and sets the cluster namespace. These are required by the `setup_k8s.sh` script.
 
 ***
 
 ### They are? How and/or why are they needed by the setup_k8s.sh script?
-Well they are first imported into the context of the script on line 4 along with all our print functions.
-The script has 3 function each of which are imported and run in the context of the last script `deploy.sh`. So there maybe some variables used there in that will you'll understand their origin when we go thought the deploy script. Okay?
+Well they are first imported into the context of the script on line 4 along with all our other functions.
+The script has 3 functions each of which are imported and run in the context of the last script; `deploy.sh`. So there maybe some variables used therein whose origin you'll understand when we go thought the deploy script. Okay?
 
 First of, some context, remember me talking about the bootstrapping of my custom image, if you went throught the [Dockerfile](https://gist.github.com/indungu/3eb8371fc7f4ef5d41e6cc97ef07aa03) I used you will notice I added some tools like `Docker`, `kubectl`, `rok8s` and `gcloud`. Keep that in mind as we go through this and the last script.
 
@@ -131,7 +131,7 @@ The `jobs` are the life of this pipeline. Their functionality can be outlined as
 
 ***
 
-### Whoa!! Mind === Blown ! That's something... Just in conclusion mind walking me through how you the containerisation process happened?
+### Whoa!! Mind === Blown ! That's something... Just, in conclusion, mind walking me through how the containerisation process happened?
 I believe in some sense I have already when I as explaining the `deploy.sh` script. Not to play psychic but I had a feeling you'd want a more grounded point by point outline of how containers have been used to package and deploy this simple web app on Kubernetes Engine.
 
 Well, if you find yourself in such a position just head on over to the [YUMMYREACTGKE.md](https://github.com/indungu/yummy-react/blob/develop/YUMMYREACTGKE.md)
