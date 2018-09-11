@@ -18,7 +18,7 @@ To build your own copy of the CI image run
 
     docker build -t <your_dockerhub_username>/<image_name>:<your_tag_of_choice> .
 
-You can run the command below to check the integrity of the created image. Well we are the pessimistic type and we did not want to leave anything to chance as far as the integrity of our image is concerned.
+Being the pessimistic type, we did not want to leave anything to chance as far as the integrity of our image is concerned. We ran the command below to check the integrity of the created image. 
 
     docker inspect <your_dockerhub_username>/<image_name>:<your_tag_of_choice> 
 
