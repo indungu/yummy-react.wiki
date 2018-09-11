@@ -18,9 +18,11 @@ To build your own copy of the CI image run
 
     docker build -t <your_dockerhub_username>/<image_name>:<your_tag_of_choice> .
 
-You can run the command below to check the integrity of the created image. You really want it to say `'Yay, We all good!'` because otherwise, `'Aw snap! I think I'm corrupted'` doesn't sound too good.  The good news is you can always rebuild and recheck though, so yea... we all good.
+You can run the command below to check the integrity of the created image. Well we are the pessimistic type and we did not want to leave anything to chance as far as the integrity of our image is concerned.
 
-    docker save <your_dockerhub_username>/<image_name>:<your_tag_of_choice> > /dev/null && echo 'Yay, We all good!' || echo 'Aw snap! I think I'm corrupted'
+    docker inspect <your_dockerhub_username>/<image_name>:<your_tag_of_choice> 
+
+This dumps some json content to standard output. You want to check the `containerConfig` and the `Config` sections ensuring the `WorkingDir` value is the same for both. The other key point of interest should be the `Cmd` sub-section whose value should be an array. The `containerConfig` `Cmd` array will have `"CMD [\"yarn\" \"run\" \"start\"]"` as the last element of the array while the `config` `Cmd` array will just be the entries in the `CMD` section of the `Dockerfile`. If this is the case then the image did build successfully and the container will launch properly.
 
 Once you have verified that the image is OK, push it to your docker-hub account
 
